@@ -9,6 +9,7 @@ namespace Keiki.Features.Menu.Interfaces
     /// </summary>
     public interface IMenuViewModel
     {
+        ILevelItemViewModel[] Levels { get; }
         // Property changed event
         UniTask LoadAsync();
     }
