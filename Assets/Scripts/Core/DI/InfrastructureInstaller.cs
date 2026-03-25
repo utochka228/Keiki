@@ -1,5 +1,7 @@
 using Keiki.Core.Infrastructure.Addressable;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
+using Keiki.Core.Infrastructure.SceneManagement;
+using Keiki.Core.Infrastructure.SceneManagement.Interfaces;
 using Keiki.Data.Configs.Level.Interfaces;
 using Keiki.Data.Configs.Loaders;
 using Keiki.Data.Configs.Loaders.Interfaces;
@@ -13,6 +15,7 @@ namespace Keiki.Core.DI
         {
             BindConfigurations();
             BindAddressables();
+            BindSceneManagement();
         }
 
         private void BindConfigurations()
@@ -24,6 +27,13 @@ namespace Keiki.Core.DI
         {
             Container.Bind<IAddressableService>()
                 .To<AddressableService>()
+                .AsSingle();
+        }
+
+        private void BindSceneManagement()
+        {
+            Container.Bind<ISceneManager>()
+                .To<SceneManager>()
                 .AsSingle();
         }
     }
