@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8801650c-ec54-4609-b2dd-caf4617e3f21" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,9 +33,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/../Assets/AllSkyFree/_AllSkyFree_Documentation.pdf.meta" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/../Assets/Scripts/Editor/QuaternionEditor.cs.meta" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/../Assets/Shaders/TestShader.hlsl" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Zenject/package.json.meta" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -116,7 +115,7 @@
       <option name="presentableId" value="Default" />
       <updated>1774428536292</updated>
       <workItem from="1774428538414" duration="54000" />
-      <workItem from="1774428672815" duration="771000" />
+      <workItem from="1774428672815" duration="1091000" />
     </task>
     <task id="LOCAL-00001" summary="Add initial project setup files, Unity configurations, and `.gitignore`.">
       <option name="closed" value="true" />
@@ -126,7 +125,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774429297746</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Add Zenject utility, binding, and component provider implementations.">
+      <option name="closed" value="true" />
+      <created>1774429468639</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429468639</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Add Zenject utility, binding, and component provider implementations.">
+      <option name="closed" value="true" />
+      <created>1774429535061</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429535061</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Add DOTween library and metadata files.">
+      <option name="closed" value="true" />
+      <created>1774429711954</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429711954</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -143,7 +166,9 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Add initial project setup files, Unity configurations, and `.gitignore`." />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="Add Zenject utility, binding, and component provider implementations." />
+    <MESSAGE value="Add DOTween library and metadata files." />
+    <option name="LAST_COMMIT_MESSAGE" value="Add DOTween library and metadata files." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
