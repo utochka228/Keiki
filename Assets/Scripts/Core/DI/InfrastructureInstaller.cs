@@ -1,5 +1,7 @@
 using Keiki.Core.Infrastructure.Addressable;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
+using Keiki.Core.Infrastructure.Audio;
+using Keiki.Core.Infrastructure.Audio.Interfaces;
 using Keiki.Core.Infrastructure.SceneManagement;
 using Keiki.Core.Infrastructure.SceneManagement.Interfaces;
 using Keiki.Data.Configs.Level.Interfaces;
@@ -16,6 +18,14 @@ namespace Keiki.Core.DI
             BindConfigurations();
             BindAddressables();
             BindSceneManagement();
+            BindAudio();
+        }
+
+        private void BindAudio()
+        {
+            Container.Bind<IAudioService>()
+                .To<AudioService>()
+                .AsSingle();
         }
 
         private void BindConfigurations()

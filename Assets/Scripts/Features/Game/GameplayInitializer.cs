@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using Keiki.Core.Infrastructure.Audio.Interfaces;
 using Keiki.Core.Logger.Interfaces;
 using Keiki.Data.Configs.Level.Interfaces;
 using Keiki.Features.Game.Interfaces;
@@ -9,17 +11,20 @@ namespace Keiki.Features.Game
     {
         private readonly ILevelConfig _levelConfig;
         private readonly ILogger _logger;
+        private readonly IAudioService _audioService;
 
-        public GameplayInitializer(ILevelConfig levelConfig, ILogger logger)
+        public GameplayInitializer(ILevelConfig levelConfig, ILogger logger, IAudioService audioService)
         {
             _levelConfig = levelConfig;
             _logger = logger;
+            _audioService = audioService;
         }
         
         public void Initialize()
         {
             _logger.Log("Initializing gameplay");
-            _logger.Log($"Level config category is {_levelConfig.Category}, id is {_levelConfig.ID}");
+            
+            _audioService.PlayWelcomeSound(_levelConfig.Category).Forget();
         }
     }
 }
