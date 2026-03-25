@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Keiki.Core.Logger.Interfaces;
@@ -12,6 +12,7 @@ namespace Keiki.Features.Menu
         private readonly ILogger _logger;
         private readonly ILevelItemViewModel.Factory _levelItemViewModelFactory;
 
+        public event Action<ILevelItemViewModel> OnLevelSelected;
         public ILevelItemViewModel[] Levels { get; private set; }
 
 
@@ -27,9 +28,19 @@ namespace Keiki.Features.Menu
             _logger.Log("Loading menu view model");
 
             await _model.LoadAsync();
-            Levels = _model.Levels.Select(level => _levelItemViewModelFactory.Create(level)).ToArray();
+            Levels = _model.Levels.Select(level =>
+            {
+                var levelItemViewModel = _levelItemViewModelFactory.Create(level);
+                levelItemViewModel.OnSelected += HandleLevelSelected;
+                return levelItemViewModel;
+            }).ToArray();
 
             _logger.Log("Menu view model loaded");
+        }
+
+        private void HandleLevelSelected(ILevelItemViewModel levelItemViewModel)
+        {
+            OnLevelSelected?.Invoke(levelItemViewModel);
         }
     }
 }

@@ -8,6 +8,8 @@ namespace Keiki.Features.Menu
     public class MenuLevelItemButton : MonoBehaviour
     {
         [SerializeField] private Image _icon;
+        [field: SerializeField] public Button Button { get; private set; }
+        
 
         public async UniTask Render(ILevelItemViewModel levelItemViewModel)
         {
@@ -16,6 +18,14 @@ namespace Keiki.Features.Menu
                 _icon.sprite = await levelItemViewModel.LoadIcon();
                 _icon.color = levelItemViewModel.Color;
             }
+
+            BindButtonSelectAction(levelItemViewModel);
+        }
+
+        private void BindButtonSelectAction(ILevelItemViewModel levelItemViewModel)
+        {
+            Button.onClick.RemoveAllListeners();
+            Button.onClick.AddListener(levelItemViewModel.Select);
         }
     }
 }

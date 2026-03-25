@@ -1,3 +1,4 @@
+using System;
 using Cysharp.Threading.Tasks;
 
 namespace Keiki.Features.Menu.Interfaces
@@ -9,8 +10,8 @@ namespace Keiki.Features.Menu.Interfaces
     /// </summary>
     public interface IMenuViewModel
     {
+        event Action<ILevelItemViewModel> OnLevelSelected;
         ILevelItemViewModel[] Levels { get; }
-        // Property changed event
         UniTask LoadAsync();
     }
 }
