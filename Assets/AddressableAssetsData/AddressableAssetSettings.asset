@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: d6b81e0536f39494ab063a996d1afd6a
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 4df916207db8dc87ec6731345e9ef726
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -61,6 +61,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 0cb432e32b3da44b9b5420894a7eea27, type: 2}
+  - {fileID: 11400000, guid: 80949e3cd3486497abdf784245bab0d0, type: 2}
   - {fileID: 11400000, guid: 454ef6164779b4d64ae2b210e8ada290, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -106,6 +107,7 @@ MonoBehaviour:
     - atlas_shapes
     - atlas_ui
     - atlas_vfx
+    - level_config
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: e47d96cc4d4624e1388e2b2af7a91814, type: 2}

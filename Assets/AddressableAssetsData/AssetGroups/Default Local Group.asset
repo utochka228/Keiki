@@ -14,7 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Default Local Group
   m_GUID: d6b81e0536f39494ab063a996d1afd6a
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 481dfd9fedd7648689387b6c149b7992
+    m_Address: menu_level_button_regular
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7f0db0edc0fa4509ad64b962a904a59
+    m_Address: menu_level_category_container_regular
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 154066a9dcbed4aafba37decb903e77e, type: 2}
   m_SchemaSet:
