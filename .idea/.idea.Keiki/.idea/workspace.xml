@@ -5,13 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8801650c-ec54-4609-b2dd-caf4617e3f21" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/DI/InfrastructureInstaller.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/DI/InfrastructureInstaller.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable/AddressableService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable/AddressableService.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable/Interfaces.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable/Interfaces/IAddressableService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Infrastructure/Addressable/Interfaces/IAddressableService.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Bootstrap/AppSettingsInitializer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Bootstrap/AppSettingsInitializer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Bootstrap/Bootstrapper.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Bootstrap/Bootstrapper.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Features/Menu/MenuViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/ProjectContext.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Resources/ProjectContext.prefab" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,6 +68,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI.meta" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs.meta" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/InfrastructureInstaller.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/MenuInstaller.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/MenuInstaller.cs.meta" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/DI/ProjectInstaller.cs" root0="FORCE_HIGHLIGHTING" />
@@ -184,7 +189,7 @@
       <option name="presentableId" value="Default" />
       <updated>1774428536292</updated>
       <workItem from="1774428538414" duration="54000" />
-      <workItem from="1774428672815" duration="8921000" />
+      <workItem from="1774428672815" duration="9575000" />
     </task>
     <task id="LOCAL-00001" summary="Add initial project setup files, Unity configurations, and `.gitignore`.">
       <option name="closed" value="true" />
@@ -362,7 +367,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774441069917</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="Add `ILogger` integration for centralized logging across `Menu` feature and core components">
+      <option name="closed" value="true" />
+      <created>1774441540368</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1774441540368</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -410,7 +423,8 @@
     <MESSAGE value="Rename `SampleScene` to `Menu` and add SceneContext setup with dependency injection configuration for Zenject" />
     <MESSAGE value="Add `Menu` feature with MVVM implementation and Zenject bindings" />
     <MESSAGE value="Add `MenuEntryPoint` implementation with dependency injection setup for menu initialization" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add `MenuEntryPoint` implementation with dependency injection setup for menu initialization" />
+    <MESSAGE value="Add `ILogger` integration for centralized logging across `Menu` feature and core components" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add `ILogger` integration for centralized logging across `Menu` feature and core components" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -427,19 +441,6 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs</url>
-          <line>11</line>
-          <properties documentPath="$PROJECT_DIR$/Assets/Scripts/Core/DI/BootstrapInstaller.cs" containingFunctionPresentation="Method 'InstallBindings'">
-            <startOffsets>
-              <option value="341" />
-            </startOffsets>
-            <endOffsets>
-              <option value="405" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Assets/Scripts/Core/Bootstrap/Bootstrapper.cs</url>
           <line>20</line>
