@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Atlases_Local
+  m_EditorClassIdentifier: 
+  m_GroupName: Atlases_Local
+  m_GUID: 20931b8112f4d45ce90867529ff0e4c4
+  m_SerializeEntries:
+  - m_GUID: 03241caa3635d48878cca787e6f22d9e
+    m_Address: Atlas_Shapes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - atlas_shapes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1335ee17f6cbe4b8d81d59965955a6d4
+    m_Address: Atlas_VFX
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - atlas_vfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 710dfeb4b7c9b42eea3110fc99617841
+    m_Address: Atlas_Gradients
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - atlas_gradient
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4a554bf87a5d4dc6b66789ed9db4164
+    m_Address: Atlas_UI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - atlas_ui
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6820433e30604f48833983208d9fb2c
+    m_Address: Atlas_Gameplay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - atlas_gameplay
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 154066a9dcbed4aafba37decb903e77e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: eb313dcff72234cab8442d08cecbe41f, type: 2}
+    - {fileID: 11400000, guid: deccd2f97725f47e9805393277d9c74d, type: 2}
