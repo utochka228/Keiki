@@ -1,0 +1,14 @@
+using System.Collections.Generic;
+using Keiki.Data.Path.Interfaces;
+using UnityEngine;
+
+namespace Keiki.Data.Configs.Level.Interfaces
+{
+    public interface ILevelConfig
+    {
+        string ID { get; }
+        LevelCategory Category { get; }
+        Color32 Color { get; }
+        IEnumerable<IPathData> Paths { get; } 
+    }
+}
