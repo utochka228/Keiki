@@ -25,13 +25,27 @@ namespace Keiki.Core.Infrastructure.SceneManagement
         public async UniTask LoadSceneAsync(string sceneName, LoadSceneMode loadSceneMode = LoadSceneMode.Single,
             bool showTransition = true)
         {
+            await LoadSceneInternalAsync(sceneName, loadSceneMode, null);
+        }
+
+        public async UniTask LoadSceneWithDataAsync<T>(string sceneName, T data, LoadSceneMode loadSceneMode = LoadSceneMode.Single,
+            bool showTransition = true)
+        {
+            await LoadSceneInternalAsync(sceneName, loadSceneMode, container =>
+            {
+                container.BindInstance(data).AsSingle();
+            });
+        }
+
+        private async UniTask LoadSceneInternalAsync(string sceneName, LoadSceneMode loadSceneMode, Action<DiContainer> extraBindings)
+        {
             if (IsLoading) return;
 
             IsLoading = true;
 
             try
             {
-                await _zenjectSceneLoader.LoadSceneAsync(sceneName, loadSceneMode).ToUniTask();
+                await _zenjectSceneLoader.LoadSceneAsync(sceneName, loadSceneMode, extraBindings).ToUniTask();
 
                 if (loadSceneMode == LoadSceneMode.Single)
                 {
@@ -39,6 +53,11 @@ namespace Keiki.Core.Infrastructure.SceneManagement
                 }
 
                 OnSceneLoaded?.Invoke(sceneName);
+            }
+            catch (Exception)
+            {
+                // Ensure we don't get stuck in IsLoading true if scene load fails (e.g. scene doesn't exist)
+                throw;
             }
             finally
             {

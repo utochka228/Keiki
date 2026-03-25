@@ -11,6 +11,8 @@ namespace Keiki.Core.Infrastructure.SceneManagement.Interfaces
         string CurrentSceneName { get; }
         bool IsLoading { get; }
         UniTask LoadSceneAsync(string sceneName, LoadSceneMode loadSceneMode = LoadSceneMode.Single, bool showTransition = true);
+        UniTask LoadSceneWithDataAsync<T>(string sceneName, T data, LoadSceneMode loadSceneMode = LoadSceneMode.Single,
+            bool showTransition = true);
         UniTask UnloadSceneAsync(string sceneName);
     }
 }
