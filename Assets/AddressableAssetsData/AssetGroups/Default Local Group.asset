@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b163e224c56c45938a3a504482bc8d8
+    m_Address: Trace_Line
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7f0db0edc0fa4509ad64b962a904a59
     m_Address: menu_level_category_container_regular
     m_ReadOnly: 0
