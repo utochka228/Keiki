@@ -1,0 +1,11 @@
+{
+    "ID": "Shapes_Circle_Indigo",
+    "Category": 2,
+    "Color": {
+        "r": 75,
+        "g": 0,
+        "b": 130,
+        "a": 255
+    },
+    "Paths": []
+}

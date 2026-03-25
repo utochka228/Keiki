@@ -1,0 +1,11 @@
+{
+    "ID": "Shapes_Circle_Orange",
+    "Category": 2,
+    "Color": {
+        "r": 255,
+        "g": 165,
+        "b": 0,
+        "a": 255
+    },
+    "Paths": []
+}

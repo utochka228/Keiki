@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Levels
+  m_EditorClassIdentifier: 
+  m_GroupName: Levels
+  m_GUID: 833a8c77a823d47e38a7c4bbf1535d49
+  m_SerializeEntries:
+  - m_GUID: 072fa4598213b4b2b952b85a9253b7d0
+    m_Address: Assets/Configs/Levels/Shapes_5.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 188ba6e61bc71458b961c6bc3df5252a
+    m_Address: Assets/Configs/Levels/Letters_2.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c43b74e528084f53b9dd250223e7057
+    m_Address: Assets/Configs/Levels/Numbers_3.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ee1ee3689751471fa7feb88e810287d
+    m_Address: Assets/Configs/Levels/Shapes_4.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ef9cc7d537bb47bdbf24dece59fb2eb
+    m_Address: Assets/Configs/Levels/Numbers_7.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f911e5ae107244bf95eede9674b0481
+    m_Address: Assets/Configs/Levels/Numbers_2.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 48356764ac8e54403ad8cecbfbf8792b
+    m_Address: Assets/Configs/Levels/Shapes_7.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f09cc845d5a2431da23984c97af94ab
+    m_Address: Assets/Configs/Levels/Numbers_4.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58d8ee6efb0b7444aa2f20e06a9bf14f
+    m_Address: Assets/Configs/Levels/Letters_7.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 678991d93e2194c84b7dd1f3f437665b
+    m_Address: Assets/Configs/Levels/Letters_3.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7aa22dd81def84a03a456151d786bccb
+    m_Address: Assets/Configs/Levels/Letters_4.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 860ac9cf968f44e73a48af4a5ab3ae3a
+    m_Address: Assets/Configs/Levels/Numbers_5.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 868d105a9746a4d5ea4c31af4c4faa78
+    m_Address: Assets/Configs/Levels/Letters_1.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0f40396392af4837a0440093a0979f2
+    m_Address: Assets/Configs/Levels/Numbers_1.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c60ce526b79ba45428b68c51cde6f310
+    m_Address: Assets/Configs/Levels/Shapes_6.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cdb1ff907a42f4db8bc110b48abdd874
+    m_Address: Assets/Configs/Levels/Letters_5.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcf4f109c231f40dd875f8a798d31931
+    m_Address: Assets/Configs/Levels/Shapes_3.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd2812d0f595e4199bf8d23a80860bc8
+    m_Address: Assets/Configs/Levels/Letters_6.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e50ebdde69c29483b842e813e59cdef1
+    m_Address: Assets/Configs/Levels/Shapes_2.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6a150ad5ef914b2ea2545be6073b12e
+    m_Address: Assets/Configs/Levels/Numbers_6.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f804cb640f95944068cbcabde0fff357
+    m_Address: Assets/Configs/Levels/Shapes_1.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - level_config
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 154066a9dcbed4aafba37decb903e77e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 224af6e2fa0c641b88ef65f081673b75, type: 2}
+    - {fileID: 11400000, guid: 0415c4086b7d4461f918fa5cc7ac4980, type: 2}
