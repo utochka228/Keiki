@@ -24,7 +24,14 @@ namespace Keiki.Data.Configs.Loaders
         {
             var levelJsons = await _addressableService.LoadAll<TextAsset>(k_Levels_Label);
 
-            return levelJsons.Select(l => JsonUtility.FromJson<LevelConfig>(l.text));
+            List<LevelConfig> levelConfigs = new List<LevelConfig>(levelJsons.Count);
+            foreach (var levelJson in levelJsons)
+            {
+                var levelConfig = JsonUtility.FromJson<LevelConfig>(levelJson.text);
+                levelConfigs.Add(levelConfig);
+            }
+
+            return levelConfigs;
         }
     }
 }

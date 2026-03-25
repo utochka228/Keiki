@@ -1,11 +1,11 @@
 {
-    "ID": "Numbers_1_Indigo",
-    "Category": 1,
-    "Color": {
+    "id": "Numbers_1_Indigo",
+    "category": 1,
+    "color": {
         "r": 75,
         "g": 0,
         "b": 130,
         "a": 255
     },
-    "Paths": []
+    "paths": []
 }

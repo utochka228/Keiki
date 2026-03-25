@@ -1,11 +1,11 @@
 {
-    "ID": "Numbers_1_Red",
-    "Category": 1,
-    "Color": {
+    "id": "Numbers_1_Red",
+    "category": 1,
+    "color": {
         "r": 255,
         "g": 0,
         "b": 0,
         "a": 255
     },
-    "Paths": []
+    "paths": []
 }

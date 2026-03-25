@@ -1,11 +1,11 @@
 {
-    "ID": "Letters_A_Yellow",
-    "Category": 0,
-    "Color": {
+    "id": "Letters_A_Yellow",
+    "category": 0,
+    "color": {
         "r": 255,
         "g": 255,
         "b": 0,
         "a": 255
     },
-    "Paths": []
+    "paths": []
 }

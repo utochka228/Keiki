@@ -1,11 +1,11 @@
 {
-    "ID": "Shapes_Circle_Green",
-    "Category": 2,
-    "Color": {
+    "id": "Shapes_Circle_Green",
+    "category": 2,
+    "color": {
         "r": 0,
         "g": 255,
         "b": 0,
         "a": 255
     },
-    "Paths": []
+    "paths": []
 }
