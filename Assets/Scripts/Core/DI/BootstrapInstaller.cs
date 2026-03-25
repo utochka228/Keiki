@@ -9,7 +9,7 @@ namespace Keiki.Core.DI
         public override void InstallBindings()
         {
             Container.Bind<IAppStartupEntryPoint>().To<MenuEntryPoint>().AsSingle();
-            Container.Bind<Bootstrapper>().AsSingle().NonLazy();
+            Container.BindInterfacesTo<Bootstrapper>().AsSingle().NonLazy();
         }
     }
 }
