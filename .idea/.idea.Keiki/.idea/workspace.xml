@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8801650c-ec54-4609-b2dd-caf4617e3f21" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Keiki/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/InputSystem_Actions.inputactions" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/InputSystem_Actions.inputactions" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/QualitySettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/QualitySettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +37,14 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Configs.meta" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Content/Fonts/Font_Nunito-Regular SDF.asset" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Plugins/Zenject/package.json.meta" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/UI/SafeArea.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Settings/Rendering/DefaultVolumeProfile.asset" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -69,6 +80,13 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecapSpentCounter">
+    <option name="endsOfQuotaMs" value="1774472400000" />
+    <option name="spentUsd" value="0.02233875" />
+  </component>
+  <component name="RecapUselessUpdatesCounter">
+    <option name="suspendCountdown" value="8" />
+  </component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.0.60f1/Unity.app/Contents/MacOS/Unity" />
@@ -115,7 +133,7 @@
       <option name="presentableId" value="Default" />
       <updated>1774428536292</updated>
       <workItem from="1774428538414" duration="54000" />
-      <workItem from="1774428672815" duration="1091000" />
+      <workItem from="1774428672815" duration="3160000" />
     </task>
     <task id="LOCAL-00001" summary="Add initial project setup files, Unity configurations, and `.gitignore`.">
       <option name="closed" value="true" />
@@ -149,7 +167,79 @@
       <option name="project" value="LOCAL" />
       <updated>1774429711954</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Add Addressables and update package dependencies.">
+      <option name="closed" value="true" />
+      <created>1774429787169</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429787169</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Add Device Simulator package to dependencies.">
+      <option name="closed" value="true" />
+      <created>1774429822721</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429822721</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Disable DOTween audio and physics modules; set scripting define symbols for DOTween across platforms.">
+      <option name="closed" value="true" />
+      <created>1774429889591</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429889591</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Add UniTask extensions for Addressables and UniTask.Linq AggregateAsync implementations">
+      <option name="closed" value="true" />
+      <created>1774429897941</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1774429897941</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Sweeped project a bit">
+      <option name="closed" value="true" />
+      <created>1774430043363</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1774430043363</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Update project settings: set custom company and product identifiers; adjust iOS texture compression format; add Addressables configuration.">
+      <option name="closed" value="true" />
+      <created>1774431949687</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1774431949687</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Add Addressables configuration with initial asset groups and sprite atlases">
+      <option name="closed" value="true" />
+      <created>1774431970092</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1774431970092</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Add Nunito Regular SDF font asset to project assets">
+      <option name="closed" value="true" />
+      <created>1774432075781</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1774432075781</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Add device configurations for iPhone 14 series to project assets">
+      <option name="closed" value="true" />
+      <created>1774432514382</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1774432514382</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -163,12 +253,32 @@
     <option name="unityProjectFolder" value="true" />
   </component>
   <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Add initial project setup files, Unity configurations, and `.gitignore`." />
     <MESSAGE value="Add Zenject utility, binding, and component provider implementations." />
     <MESSAGE value="Add DOTween library and metadata files." />
-    <option name="LAST_COMMIT_MESSAGE" value="Add DOTween library and metadata files." />
+    <MESSAGE value="Add Addressables and update package dependencies." />
+    <MESSAGE value="Add Device Simulator package to dependencies." />
+    <MESSAGE value="Disable DOTween audio and physics modules; set scripting define symbols for DOTween across platforms." />
+    <MESSAGE value="Add UniTask extensions for Addressables and UniTask.Linq AggregateAsync implementations" />
+    <MESSAGE value="Sweeped project a bit" />
+    <MESSAGE value="Update project settings: set custom company and product identifiers; adjust iOS texture compression format; add Addressables configuration." />
+    <MESSAGE value="Add Addressables configuration with initial asset groups and sprite atlases" />
+    <MESSAGE value="Add Nunito Regular SDF font asset to project assets" />
+    <MESSAGE value="Add device configurations for iPhone 14 series to project assets" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add device configurations for iPhone 14 series to project assets" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
