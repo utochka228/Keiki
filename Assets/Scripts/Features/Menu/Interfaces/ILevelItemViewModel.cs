@@ -1,5 +1,8 @@
+using Cysharp.Threading.Tasks;
 using Keiki.Data.Configs.Level;
+using Keiki.Data.Configs.Level.Interfaces;
 using UnityEngine;
+using Zenject;
 
 namespace Keiki.Features.Menu.Interfaces
 {
@@ -12,5 +15,12 @@ namespace Keiki.Features.Menu.Interfaces
         Color Color { get; }
         LevelCategory Category { get; }
         string ID { get; }
+        string IconAddress { get; }
+
+        UniTask<Sprite> LoadIcon();
+
+        public class Factory : PlaceholderFactory<ILevelConfig, ILevelItemViewModel>
+        {
+        }
     }
 }

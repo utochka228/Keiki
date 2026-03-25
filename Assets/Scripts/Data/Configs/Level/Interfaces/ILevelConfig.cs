@@ -9,6 +9,7 @@ namespace Keiki.Data.Configs.Level.Interfaces
         string ID { get; }
         LevelCategory Category { get; }
         Color32 Color { get; }
+        string IconAddress { get; }
         IEnumerable<IPathData> Paths { get; } 
     }
 }

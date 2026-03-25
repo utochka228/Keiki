@@ -50,9 +50,9 @@ namespace Keiki.Features.Menu
                 
             foreach (var levelItemViewModel in level)
             {
-                var spawnedLevelButton = await _addressableService.Instantiate(levelButtonPrefabAddress, categoryContainer.transform);
+                var spawnedLevelButton = await _addressableService.Instantiate(levelButtonPrefabAddress, menuLevelsContainer.LevelsContainer);
                 var levelButton = spawnedLevelButton.GetComponent<MenuLevelItemButton>();
-                levelButton.Render(levelItemViewModel);
+                await levelButton.Render(levelItemViewModel);
             }
         }
     }

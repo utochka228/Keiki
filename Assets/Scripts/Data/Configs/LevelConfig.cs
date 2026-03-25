@@ -13,11 +13,13 @@ namespace Keiki.Data.Configs
         [SerializeField] private string id;
         [SerializeField] private LevelCategory category;
         [SerializeField] private Color32 color;
+        [SerializeField] private string iconAddress;
         [SerializeField] private List<PathData> paths;
         
         public string ID => id;
         public LevelCategory Category => category;
         public Color32 Color => color;
+        public string IconAddress => iconAddress;
         public IEnumerable<IPathData> Paths => paths;
     }
 }

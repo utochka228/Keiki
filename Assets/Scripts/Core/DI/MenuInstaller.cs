@@ -1,6 +1,8 @@
+using Keiki.Data.Configs.Level.Interfaces;
 using Keiki.Data.Configs.UI.Style;
 using Keiki.Data.Configs.UI.Style.Interfaces;
 using Keiki.Features.Menu;
+using Keiki.Features.Menu.Interfaces;
 using UnityEngine;
 using Zenject;
 
@@ -26,6 +28,8 @@ namespace Keiki.Core.DI
             Container.BindInterfacesTo<MenuModel>().AsSingle();
             Container.BindInterfacesTo<MenuViewModel>().AsSingle();
             Container.BindInterfacesTo<MenuView>().FromInstance(_menuView).AsSingle();
+
+            Container.BindFactory<ILevelConfig, ILevelItemViewModel, ILevelItemViewModel.Factory>().To<LevelItemViewModel>();
         }
     }
 }

@@ -8,25 +8,27 @@ namespace Keiki.Features.Menu
 {
     public class MenuViewModel : IMenuViewModel
     {
-        private IMenuModel _model;
+        private readonly IMenuModel _model;
         private readonly ILogger _logger;
+        private readonly ILevelItemViewModel.Factory _levelItemViewModelFactory;
 
         public ILevelItemViewModel[] Levels { get; private set; }
-        
-        
-        public MenuViewModel(IMenuModel model, ILogger logger)
+
+
+        public MenuViewModel(IMenuModel model, ILogger logger, ILevelItemViewModel.Factory levelItemViewModelFactory)
         {
             _model = model;
             _logger = logger;
+            _levelItemViewModelFactory = levelItemViewModelFactory;
         }
 
         public async UniTask LoadAsync()
         {
             _logger.Log("Loading menu view model");
-            
+
             await _model.LoadAsync();
-            Levels = _model.Levels.Select(level => new LevelItemViewModel(level) as ILevelItemViewModel).ToArray();
-            
+            Levels = _model.Levels.Select(level => _levelItemViewModelFactory.Create(level)).ToArray();
+
             _logger.Log("Menu view model loaded");
         }
     }
