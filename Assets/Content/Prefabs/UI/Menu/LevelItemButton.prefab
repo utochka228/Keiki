@@ -235,6 +235,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5523050251297186031}
+  - component: {fileID: 2367946289772093274}
   - component: {fileID: 8734858372524588656}
   m_Layer: 5
   m_Name: LevelItemButton
@@ -264,6 +265,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2367946289772093274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3475834470437759968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 341905f4335c4702837cf91a2a652f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8734858372524588656
 MonoBehaviour:
   m_ObjectHideFlags: 0
