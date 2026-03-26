@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Keiki.Core.Infrastructure.Addressable;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
+using Keiki.Data.Configs.Level.Interfaces;
 using UnityEngine;
 using Zenject;
 
@@ -15,13 +16,15 @@ namespace Keiki.Features.Game.Tracing
         
         private int _currentLineIndex = -1;
         private int _currentPointCount;
+        private ILevelConfig _levelConfig;
 
         private const float MinDistance = 0.05f;
 
         [Inject]
-        private void Construct(IAddressableService addressableService)
+        private void Construct(IAddressableService addressableService, ILevelConfig levelConfig)
         {
             _addressableService = addressableService;
+            _levelConfig = levelConfig;
         }
 
         public void ResetAll()
@@ -43,7 +46,9 @@ namespace Keiki.Features.Game.Tracing
             
             var go = await _addressableService.Instantiate(AddressableConstants.TraceLine, transform);
             LineRenderer newLine = go.GetComponent<LineRenderer>();
-            
+
+            newLine.startColor = _levelConfig.Color;
+            newLine.endColor = _levelConfig.Color;
             newLine.positionCount = 0;
             newLine.useWorldSpace = true;
             
