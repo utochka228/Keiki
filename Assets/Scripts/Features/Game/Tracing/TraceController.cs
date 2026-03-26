@@ -111,10 +111,15 @@ namespace Keiki.Features.Game.Tracing
                     var snapped = _validator.GetSnappedPosition(pos);
                     _renderer.AddPoints(_paths[_currentPathIndex].Points, _currentPathIndex, _paths[_currentPathIndex].CurrentIndex, snapped);
                 }
+                else
+                {
+                    _renderer.HideTip();
+                }
 
                 if (_paths[_currentPathIndex].IsCompleted)
                 {
                     _renderer.AddPoints(_paths[_currentPathIndex].Points, _currentPathIndex, _paths[_currentPathIndex].CurrentIndex, _paths[_currentPathIndex].Points.Last());
+                    _renderer.HideTip();
                     CompletePath();
                 }
             }
@@ -128,6 +133,7 @@ namespace Keiki.Features.Game.Tracing
                     {
                         _validator.Reset();
                         _renderer.ResetCurrentLine();
+                        _renderer.HideTip();
                     }
                 }
             }
@@ -157,6 +163,7 @@ namespace Keiki.Features.Game.Tracing
         {
             Debug.Log("ALL TRACES COMPLETE");
             _inputActive = false;
+            _renderer.HideTip();
             OnLevelCompleted?.Invoke();
         }
     }

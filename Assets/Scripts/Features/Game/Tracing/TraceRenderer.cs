@@ -3,7 +3,9 @@ using Cysharp.Threading.Tasks;
 using Keiki.Core.Infrastructure.Addressable;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
 using Keiki.Data.Configs.Level.Interfaces;
+using Keiki.Features.Game.Tracing.Configs;
 using UnityEngine;
+using UnityEngine.U2D;
 using Zenject;
 
 namespace Keiki.Features.Game.Tracing
@@ -12,23 +14,30 @@ namespace Keiki.Features.Game.Tracing
     {
         private IAddressableService _addressableService;
         
-        private List<LineRenderer> _activeLines = new List<LineRenderer>();
+        private List<LineRenderer> _activeLines = new();
         
         private int _currentLineIndex = -1;
         private int _currentPointCount;
         private ILevelConfig _levelConfig;
+        private GameObject _tipObject;
+        private SpriteRenderer _tipSpriteRenderer;
+        private Vector3? _pendingTipPosition;
+        private bool _isTipLoading;
+        private TraceTipSettings _tipSettings;
 
-        private const float MinDistance = 0.05f;
 
         [Inject]
-        private void Construct(IAddressableService addressableService, ILevelConfig levelConfig)
+        private void Construct(IAddressableService addressableService, ILevelConfig levelConfig, TraceTipSettings tipSettings)
         {
             _addressableService = addressableService;
             _levelConfig = levelConfig;
+            _tipSettings = tipSettings;
         }
 
         public void ResetAll()
         {
+            HideTip();
+
             foreach (var line in _activeLines)
             {
                 if (line != null)
@@ -42,6 +51,7 @@ namespace Keiki.Features.Game.Tracing
 
         public async UniTask StartNewLine()
         {
+            HideTip();
             _currentLineIndex++;
             
             var go = await _addressableService.Instantiate(AddressableConstants.TraceLine, transform);
@@ -63,6 +73,8 @@ namespace Keiki.Features.Game.Tracing
                 _activeLines[_currentLineIndex].positionCount = 0;
                 _currentPointCount = 0;
             }
+
+            HideTip();
         }
 
         public void AddPoints(List<Vector2> pathPoints, int pathIndex, int currentIndex, Vector2 snappedPos)
@@ -82,30 +94,103 @@ namespace Keiki.Features.Game.Tracing
             }
 
             currentLine.SetPosition(pointsToDraw, new Vector3(snappedPos.x, snappedPos.y, 0));
+            ShowTip(new Vector3(snappedPos.x, snappedPos.y, 0f));
         }
 
-        public void AddPoint(Vector3 worldPos)
+
+        public void HideTip()
         {
-            if (_currentLineIndex < 0 || _currentLineIndex >= _activeLines.Count)
-                return;
+            _pendingTipPosition = null;
 
-            LineRenderer currentLine = _activeLines[_currentLineIndex];
-
-            if (_currentPointCount > 0)
+            if (_tipObject != null)
             {
-                float dist = Vector3.Distance(currentLine.GetPosition(_currentPointCount - 1), worldPos);
-                if (dist < MinDistance)
-                    return;
+                _tipObject.SetActive(false);
             }
-
-            currentLine.positionCount++;
-            currentLine.SetPosition(_currentPointCount, worldPos);
-            _currentPointCount++;
         }
 
         private void OnDestroy()
         {
             ResetAll();
+
+            if (_tipObject != null)
+            {
+                Destroy(_tipObject);
+                _tipObject = null;
+                _tipSpriteRenderer = null;
+            }
+        }
+
+        private void ShowTip(Vector3 position)
+        {
+            _pendingTipPosition = position;
+
+            if (_tipSpriteRenderer == null)
+            {
+                EnsureTipCreated();
+                return;
+            }
+
+            ApplyTipPosition(position);
+        }
+
+        private void EnsureTipCreated()
+        {
+            if (_isTipLoading)
+            {
+                return;
+            }
+
+            CreateTipAsync().Forget();
+        }
+
+        private async UniTaskVoid CreateTipAsync()
+        {
+            _isTipLoading = true;
+
+            try
+            {
+                SpriteAtlas atlas = await _addressableService.Load<SpriteAtlas>(AddressableConstants.AtlasGameplay);
+
+                if (atlas == null)
+                {
+                    return;
+                }
+
+                Sprite sprite = atlas.GetSprite(_tipSettings.SpriteName);
+
+                if (sprite == null)
+                {
+                    return;
+                }
+
+                _tipObject = new GameObject(_tipSettings.ObjectName);
+                _tipObject.transform.SetParent(transform, false);
+                _tipSpriteRenderer = _tipObject.AddComponent<SpriteRenderer>();
+                _tipSpriteRenderer.sprite = sprite;
+                _tipSpriteRenderer.sortingOrder = _tipSettings.SortingOrder;
+                _tipObject.transform.localScale = Vector3.one * _tipSettings.Scale;
+                _tipObject.SetActive(false);
+
+                if (_pendingTipPosition.HasValue)
+                {
+                    ApplyTipPosition(_pendingTipPosition.Value);
+                }
+            }
+            finally
+            {
+                _isTipLoading = false;
+            }
+        }
+
+        private void ApplyTipPosition(Vector3 position)
+        {
+            if (_tipObject == null)
+            {
+                return;
+            }
+
+            _tipObject.transform.position = position;
+            _tipObject.SetActive(true);
         }
     }
 }
