@@ -44,6 +44,7 @@ namespace Keiki.Core.Infrastructure.Audio
             if (clip != null)
             {
                 _audioSource.PlayOneShot(clip);
+                await UniTask.WaitForSeconds(clip.length);
             }
         }
 
@@ -55,6 +56,7 @@ namespace Keiki.Core.Infrastructure.Audio
                 var randomIndex = Random.Range(0, clips.Count);
                 var clip = clips[randomIndex];
                 _audioSource.PlayOneShot(clip);
+                await UniTask.WaitForSeconds(clip.length);
             }
         }
     }
