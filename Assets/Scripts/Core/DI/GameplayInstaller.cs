@@ -13,6 +13,12 @@ namespace Keiki.Core.DI
         {
             BindInitializers();
             BindTracingSystem();
+            BindGameHandlers();
+        }
+
+        private void BindGameHandlers()
+        {
+            Container.BindInterfacesAndSelfTo<LevelCompletionHandler>().AsSingle().NonLazy();
         }
 
         private void BindTracingSystem()

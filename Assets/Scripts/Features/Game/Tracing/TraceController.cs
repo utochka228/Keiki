@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Keiki.Data.Configs.Level.Interfaces;
+using Keiki.Features.Game.Interfaces;
 using Keiki.Features.Game.Tracing.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,7 +11,7 @@ using Zenject;
 
 namespace Keiki.Features.Game.Tracing
 {
-    public class TraceController : MonoBehaviour, IInitializable
+    public class TraceController : MonoBehaviour, IInitializable, ILevelCompletionTrigger
     {
         [SerializeField] private Camera _camera;
         [SerializeField] private TraceRenderer _renderer;
@@ -22,6 +24,9 @@ namespace Keiki.Features.Game.Tracing
 
         private bool _inputActive;
 
+        public event Action OnLevelCompleted;
+        
+        
         private void Awake()
         {
             if (_camera == null)
@@ -65,7 +70,6 @@ namespace Keiki.Features.Game.Tracing
         {
             if (_paths == null || _currentPathIndex >= _paths.Count) return;
 
-            var touch = Touchscreen.current != null ? Touchscreen.current.primaryTouch : null;
             var pointer = Pointer.current;
 
             if (pointer == null) return;
@@ -137,17 +141,14 @@ namespace Keiki.Features.Game.Tracing
                 _validator.SetPath(_paths[_currentPathIndex]);
                 _renderer.StartNewLine().Forget();
             }
-            else
-            {
-                CompleteAll();
-            }
+            else CompleteAll();
         }
 
         private void CompleteAll()
         {
             Debug.Log("ALL TRACES COMPLETE");
             _inputActive = false;
-            // TODO: Notify gameplay manager or play sound
+            OnLevelCompleted?.Invoke();
         }
     }
 }
