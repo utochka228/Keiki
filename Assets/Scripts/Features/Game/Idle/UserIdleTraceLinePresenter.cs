@@ -17,6 +17,8 @@ namespace Keiki.Features.Game.Idle
         private readonly List<GameObject> _dotObjects = new();
         private readonly List<SpriteRenderer> _dotRenderers = new();
 
+        #region Preview Path Graphics
+        
         private GameObject _rootObject;
         private GameObject _startMarkerObject;
         private GameObject _endMarkerObject;
@@ -27,6 +29,9 @@ namespace Keiki.Features.Game.Idle
         private Sprite _startSprite;
         private Sprite _endSprite;
         private Sprite _dotSprite;
+        
+        #endregion
+
         private bool _isDisposed;
         private bool _isLoading;
         private bool _isShowing;
@@ -34,6 +39,7 @@ namespace Keiki.Features.Game.Idle
         private Vector3[] _pendingPositions;
         private Tween _entryTween;
 
+        
         public UserIdleTraceLinePresenter(IAddressableService addressableService, UserIdleTraceLineSettings settings)
         {
             _addressableService = addressableService;
@@ -122,16 +128,12 @@ namespace Keiki.Features.Game.Idle
                 _starAtlas = await LoadAtlas(_settings.StarAtlasAddress);
 
                 if (_isDisposed || _starAtlas == null)
-                {
                     return;
-                }
 
                 _startSprite = _starAtlas.GetSprite(_settings.StarSpriteName);
 
                 if (_isDisposed || _startSprite == null)
-                {
                     return;
-                }
 
                 _endSprite = _startSprite;
                 _dotAtlas = _settings.DotAtlasAddress == _settings.StarAtlasAddress
@@ -139,16 +141,12 @@ namespace Keiki.Features.Game.Idle
                     : await LoadAtlas(_settings.DotAtlasAddress);
 
                 if (_isDisposed || _dotAtlas == null)
-                {
                     return;
-                }
 
                 _dotSprite = _dotAtlas.GetSprite(_settings.DotSpriteName);
 
                 if (_dotSprite == null)
-                {
                     _dotSprite = _startSprite;
-                }
 
                 _rootObject = new GameObject(_settings.ObjectName);
                 _rootObject.SetActive(false);
@@ -157,9 +155,7 @@ namespace Keiki.Features.Game.Idle
                 _endMarkerObject = CreateMarkerObject("End", _endSprite, _settings.StarScale, out _endMarkerRenderer);
 
                 if (_pendingPositions != null)
-                {
                     ApplyPath(_pendingPositions);
-                }
             }
             finally
             {
@@ -181,9 +177,7 @@ namespace Keiki.Features.Game.Idle
         private void ApplyPath(IReadOnlyList<Vector3> positions)
         {
             if (_rootObject == null || positions == null || positions.Count == 0)
-            {
                 return;
-            }
 
             _isShowing = true;
             _currentPathPositions = positions is Vector3[] pathArray ? (Vector3[])pathArray.Clone() : CopyPositions(positions);

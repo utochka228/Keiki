@@ -7,8 +7,8 @@ namespace Keiki.Features.Game.Idle
 {
     public class UserIdleHandler : IInitializable, ITickable, IDisposable
     {
-        private const float ShortIdleTime = 7f;
-        private const float LongIdleTime = 14f;
+        private const float k_shortIdleTime = 7f;
+        private const float k_longIdleTime = 14f;
 
         private readonly ITraceActivitySource _traceActivitySource;
         private readonly ILevelCompletionTrigger _levelCompletionTrigger;
@@ -16,12 +16,12 @@ namespace Keiki.Features.Game.Idle
         private readonly IUserIdleVisualTipsPresenter _visualTipsPresenter;
 
         private float _idleTime;
-        private float _nextShortIdleThreshold = ShortIdleTime;
+        private float _nextShortIdleThreshold = k_shortIdleTime;
         private bool _isDisposed;
         private bool _isLevelCompleted;
 
-        public UserIdleHandler(ITraceActivitySource traceActivitySource, ILevelCompletionTrigger levelCompletionTrigger, IUserIdleSoundPlayer idleSoundPlayer,
-            IUserIdleVisualTipsPresenter visualTipsPresenter)
+        public UserIdleHandler(ITraceActivitySource traceActivitySource, ILevelCompletionTrigger levelCompletionTrigger,
+            IUserIdleSoundPlayer idleSoundPlayer, IUserIdleVisualTipsPresenter visualTipsPresenter)
         {
             _traceActivitySource = traceActivitySource;
             _levelCompletionTrigger = levelCompletionTrigger;
@@ -48,10 +48,10 @@ namespace Keiki.Features.Game.Idle
             while (_idleTime >= _nextShortIdleThreshold)
             {
                 _idleSoundPlayer.Play();
-                _nextShortIdleThreshold += ShortIdleTime;
+                _nextShortIdleThreshold += k_shortIdleTime;
             }
 
-            if (_idleTime >= LongIdleTime)
+            if (_idleTime >= k_longIdleTime)
             {
                 _visualTipsPresenter.ShowFingerTip(_traceActivitySource.CurrentPathPoints);
             }
@@ -77,7 +77,7 @@ namespace Keiki.Features.Game.Idle
         private void HandleTraceActivity()
         {
             _idleTime = 0f;
-            _nextShortIdleThreshold = ShortIdleTime;
+            _nextShortIdleThreshold = k_shortIdleTime;
             _visualTipsPresenter.HideFingerTip();
         }
 
