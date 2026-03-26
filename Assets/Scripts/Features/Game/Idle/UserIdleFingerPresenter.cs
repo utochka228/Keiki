@@ -21,8 +21,7 @@ namespace Keiki.Features.Game.Idle
         private bool _isDisposed;
         private bool _isLoading;
         private bool _isShowing;
-        private Vector3 _currentStartPosition;
-        private Vector3 _currentEndPosition;
+        private Vector3[] _currentPathPositions;
         private Vector3[] _pendingPositions;
 
         public UserIdleFingerPresenter(IAddressableService addressableService, UserIdleFingerSettings settings)
@@ -153,10 +152,7 @@ namespace Keiki.Features.Game.Idle
             _isShowing = true;
 
             Vector3 startPosition = positions[0];
-            Vector3 endPosition = positions[^1];
-
-            _currentStartPosition = startPosition;
-            _currentEndPosition = endPosition;
+            _currentPathPositions = positions is Vector3[] pathArray ? (Vector3[])pathArray.Clone() : CopyPositions(positions);
 
             _fingerObject.SetActive(true);
             _fingerObject.transform.position = startPosition;
@@ -173,10 +169,7 @@ namespace Keiki.Features.Game.Idle
             }
             else
             {
-                float duration = Mathf.Max(_settings.MinSegmentDuration, Vector3.Distance(startPosition, endPosition) / _settings.MoveSpeed);
-
-                _moveSequence.Append(_fingerObject.transform.DOMove(endPosition, duration).SetEase(Ease.Linear));
-                _moveSequence.Append(_fingerObject.transform.DOMove(startPosition, duration).SetEase(Ease.Linear));
+                AppendPathMoves(_moveSequence, positions);
             }
 
             _moveSequence.AppendInterval(_settings.LoopDelay);
@@ -190,10 +183,20 @@ namespace Keiki.Features.Game.Idle
                 return false;
             }
 
-            Vector3 startPosition = positions[0];
-            Vector3 endPosition = positions[^1];
+            if (_currentPathPositions == null || _currentPathPositions.Length != positions.Count)
+            {
+                return false;
+            }
 
-            return startPosition == _currentStartPosition && endPosition == _currentEndPosition;
+            for (int i = 0; i < positions.Count; i++)
+            {
+                if (_currentPathPositions[i] != positions[i])
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private static Vector3[] ToWorldPositions(IReadOnlyList<Vector2> pathPoints)
@@ -206,6 +209,45 @@ namespace Keiki.Features.Game.Idle
             }
 
             return positions;
+        }
+
+        private void AppendPathMoves(Sequence sequence, IReadOnlyList<Vector3> positions)
+        {
+            Vector3 previousPoint = positions[0];
+            bool hasMove = false;
+
+            for (int i = 1; i < positions.Count; i++)
+            {
+                Vector3 nextPoint = positions[i];
+                float distance = Vector3.Distance(previousPoint, nextPoint);
+
+                if (distance <= Mathf.Epsilon)
+                {
+                    continue;
+                }
+
+                float duration = Mathf.Max(_settings.MinSegmentDuration, distance / _settings.MoveSpeed);
+                sequence.Append(_fingerObject.transform.DOMove(nextPoint, duration).SetEase(Ease.Linear));
+                previousPoint = nextPoint;
+                hasMove = true;
+            }
+
+            if (!hasMove)
+            {
+                sequence.AppendInterval(_settings.SinglePointDelay);
+            }
+        }
+
+        private static Vector3[] CopyPositions(IReadOnlyList<Vector3> positions)
+        {
+            var result = new Vector3[positions.Count];
+
+            for (int i = 0; i < positions.Count; i++)
+            {
+                result[i] = positions[i];
+            }
+
+            return result;
         }
     }
 }
