@@ -12,8 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f55d94a09f6746939942e4aea0581ab, type: 3}
   m_Name: UserIdleTraceLineSettings
   m_EditorClassIdentifier: 
-  traceLineAddress: Tip_Trace_Line
+  starAtlasAddress: Atlas_VFX
+  starSpriteName: VFX_Star
+  dotAtlasAddress: Atlas_VFX
+  dotSpriteName: VFX_Dot
+  starScale: 0.5
+  dotScale: 0.03
+  edgePadding: 0.35
+  dotSpacing: 0.5
   startEntryAlpha: 0
   startEntryDuration: 1
   targetAlpha: 0.9
-  sortingOrder: 0
+  sortingOrder: 8
+  objectName: IdleTracePreview

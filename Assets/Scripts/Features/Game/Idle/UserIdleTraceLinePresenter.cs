@@ -5,6 +5,7 @@ using DG.Tweening;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
 using Keiki.Features.Game.Idle.Configs;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace Keiki.Features.Game.Idle
 {
@@ -13,8 +14,19 @@ namespace Keiki.Features.Game.Idle
         private readonly IAddressableService _addressableService;
         private readonly UserIdleTraceLineSettings _settings;
 
-        private GameObject _tipInstance;
-        private LineRenderer _tipLine;
+        private readonly List<GameObject> _dotObjects = new();
+        private readonly List<SpriteRenderer> _dotRenderers = new();
+
+        private GameObject _rootObject;
+        private GameObject _startMarkerObject;
+        private GameObject _endMarkerObject;
+        private SpriteRenderer _startMarkerRenderer;
+        private SpriteRenderer _endMarkerRenderer;
+        private SpriteAtlas _starAtlas;
+        private SpriteAtlas _dotAtlas;
+        private Sprite _startSprite;
+        private Sprite _endSprite;
+        private Sprite _dotSprite;
         private bool _isDisposed;
         private bool _isLoading;
         private bool _isShowing;
@@ -43,9 +55,9 @@ namespace Keiki.Features.Game.Idle
                 return;
             }
 
-            if (_tipLine == null)
+            if (_rootObject == null)
             {
-                EnsureTipCreated();
+                EnsureMarkersCreated();
                 return;
             }
 
@@ -58,9 +70,9 @@ namespace Keiki.Features.Game.Idle
             _entryTween?.Kill();
             _entryTween = null;
 
-            if (_tipLine != null)
+            if (_rootObject != null)
             {
-                _tipLine.enabled = false;
+                _rootObject.SetActive(false);
             }
         }
 
@@ -76,55 +88,73 @@ namespace Keiki.Features.Game.Idle
             _entryTween?.Kill();
             _entryTween = null;
 
-            if (_tipInstance != null)
+            if (_rootObject != null)
             {
-                _addressableService.ReleaseInstance(_tipInstance);
-                _tipInstance = null;
-                _tipLine = null;
+                UnityEngine.Object.Destroy(_rootObject);
+                _rootObject = null;
             }
+
+            ReleaseSprites();
+            _startMarkerObject = null;
+            _endMarkerObject = null;
+            _startMarkerRenderer = null;
+            _endMarkerRenderer = null;
+            _dotObjects.Clear();
+            _dotRenderers.Clear();
         }
 
-        private void EnsureTipCreated()
+        private void EnsureMarkersCreated()
         {
             if (_isLoading || _isDisposed)
             {
                 return;
             }
 
-            CreateTipAsync().Forget();
+            CreateMarkersAsync().Forget();
         }
 
-        private async UniTaskVoid CreateTipAsync()
+        private async UniTaskVoid CreateMarkersAsync()
         {
             _isLoading = true;
 
             try
             {
-                _tipInstance = await _addressableService.Instantiate(_settings.TraceLineAddress);
+                _starAtlas = await LoadAtlas(_settings.StarAtlasAddress);
 
-                if (_isDisposed)
+                if (_isDisposed || _starAtlas == null)
                 {
-                    if (_tipInstance != null)
-                    {
-                        _addressableService.ReleaseInstance(_tipInstance);
-                        _tipInstance = null;
-                    }
-
                     return;
                 }
 
-                _tipLine = _tipInstance.GetComponent<LineRenderer>();
+                _startSprite = _starAtlas.GetSprite(_settings.StarSpriteName);
 
-                if (_tipLine == null)
+                if (_isDisposed || _startSprite == null)
                 {
-                    _addressableService.ReleaseInstance(_tipInstance);
-                    _tipInstance = null;
                     return;
                 }
 
-                _tipLine.useWorldSpace = true;
-                _tipLine.sortingOrder = _settings.SortingOrder;
-                _tipLine.enabled = false;
+                _endSprite = _startSprite;
+                _dotAtlas = _settings.DotAtlasAddress == _settings.StarAtlasAddress
+                    ? _starAtlas
+                    : await LoadAtlas(_settings.DotAtlasAddress);
+
+                if (_isDisposed || _dotAtlas == null)
+                {
+                    return;
+                }
+
+                _dotSprite = _dotAtlas.GetSprite(_settings.DotSpriteName);
+
+                if (_dotSprite == null)
+                {
+                    _dotSprite = _startSprite;
+                }
+
+                _rootObject = new GameObject(_settings.ObjectName);
+                _rootObject.SetActive(false);
+
+                _startMarkerObject = CreateMarkerObject("Start", _startSprite, _settings.StarScale, out _startMarkerRenderer);
+                _endMarkerObject = CreateMarkerObject("End", _endSprite, _settings.StarScale, out _endMarkerRenderer);
 
                 if (_pendingPositions != null)
                 {
@@ -137,41 +167,99 @@ namespace Keiki.Features.Game.Idle
             }
         }
 
-        private UniTask AnimateEntry(LineRenderer tipLine)
+        private GameObject CreateMarkerObject(string suffix, Sprite sprite, float scale, out SpriteRenderer renderer)
         {
-            if (tipLine == null)
+            GameObject markerObject = new GameObject($"{_settings.ObjectName}_{suffix}");
+            markerObject.transform.SetParent(_rootObject.transform, false);
+            markerObject.transform.localScale = Vector3.one * scale;
+            renderer = markerObject.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = _settings.SortingOrder;
+            return markerObject;
+        }
+
+        private void ApplyPath(IReadOnlyList<Vector3> positions)
+        {
+            if (_rootObject == null || positions == null || positions.Count == 0)
             {
-                return UniTask.CompletedTask;
+                return;
             }
 
-            var duration = Mathf.Max(0f, _settings.StartEntryDuration);
+            _isShowing = true;
+            _currentPathPositions = positions is Vector3[] pathArray ? (Vector3[])pathArray.Clone() : CopyPositions(positions);
+
+            _rootObject.SetActive(true);
+            ApplyMarkerPosition(_startMarkerObject, positions[0]);
+            ApplyMarkerPosition(_endMarkerObject, positions[positions.Count - 1]);
+
+            List<Vector3> dotPositions = CalculateDotPositions(positions);
+            EnsureDotPoolSize(dotPositions.Count);
+
+            for (int i = 0; i < _dotObjects.Count; i++)
+            {
+                bool shouldShow = i < dotPositions.Count;
+                _dotObjects[i].SetActive(shouldShow);
+
+                if (shouldShow)
+                {
+                    ApplyMarkerPosition(_dotObjects[i], dotPositions[i]);
+                }
+            }
+
+            AnimateEntry().Forget();
+        }
+
+        private void ApplyMarkerPosition(GameObject markerObject, Vector3 position)
+        {
+            if (markerObject == null)
+            {
+                return;
+            }
+
+            markerObject.transform.position = position;
+        }
+
+        private void EnsureDotPoolSize(int requiredCount)
+        {
+            while (_dotObjects.Count < requiredCount)
+            {
+                GameObject dotObject = CreateMarkerObject($"Dot_{_dotObjects.Count}", _dotSprite, _settings.DotScale, out SpriteRenderer renderer);
+                dotObject.SetActive(false);
+                _dotObjects.Add(dotObject);
+                _dotRenderers.Add(renderer);
+            }
+        }
+
+        private UniTask AnimateEntry()
+        {
+            float duration = Mathf.Max(0f, _settings.StartEntryDuration);
             _entryTween?.Kill();
             _entryTween = null;
 
             if (duration <= Mathf.Epsilon)
             {
-                ApplyGradientAlpha(tipLine, 1f);
+                ApplyAlpha(_settings.TargetAlpha);
                 return UniTask.CompletedTask;
             }
 
-            ApplyGradientAlpha(tipLine, 0f);
-            var alphaProgress = 0f;
+            ApplyAlpha(_settings.StartEntryAlpha);
+            float alphaProgress = 0f;
             _entryTween = DOTween.To(
                     () => alphaProgress,
                     value =>
                     {
                         alphaProgress = value;
 
-                        if (!_isDisposed && tipLine != null && tipLine.enabled)
+                        if (!_isDisposed && _rootObject != null && _rootObject.activeSelf)
                         {
-                            ApplyGradientAlpha(tipLine, value);
+                            ApplyAlpha(Mathf.Lerp(_settings.StartEntryAlpha, _settings.TargetAlpha, value));
                         }
                     },
                     1f,
                     duration)
                 .SetEase(Ease.Linear)
                 .SetUpdate(true)
-                .SetLink(_tipInstance)
+                .SetLink(_rootObject)
                 .OnKill(() =>
                 {
                     if (_entryTween != null && !_entryTween.IsActive())
@@ -183,30 +271,109 @@ namespace Keiki.Features.Game.Idle
             return UniTask.CompletedTask;
         }
 
-        private void ApplyPath(IReadOnlyList<Vector3> positions)
+        private void ApplyAlpha(float alpha)
         {
-            if (_tipLine == null || positions == null || positions.Count == 0)
+            SetRendererAlpha(_startMarkerRenderer, alpha);
+            SetRendererAlpha(_endMarkerRenderer, alpha);
+
+            for (int i = 0; i < _dotRenderers.Count; i++)
+            {
+                SetRendererAlpha(_dotRenderers[i], alpha);
+            }
+        }
+
+        private static void SetRendererAlpha(SpriteRenderer renderer, float alpha)
+        {
+            if (renderer == null)
             {
                 return;
             }
 
-            _isShowing = true;
-            _currentPathPositions = positions is Vector3[] pathArray ? (Vector3[])pathArray.Clone() : CopyPositions(positions);
-            _tipLine.positionCount = positions.Count;
+            Color color = renderer.color;
+            color.a = alpha;
+            renderer.color = color;
+        }
 
-            for (int i = 0; i < positions.Count; i++)
+        private List<Vector3> CalculateDotPositions(IReadOnlyList<Vector3> positions)
+        {
+            var result = new List<Vector3>();
+            float totalLength = CalculateTotalLength(positions);
+
+            if (totalLength <= Mathf.Epsilon)
             {
-                _tipLine.SetPosition(i, positions[i]);
+                return result;
             }
 
-            _tipLine.enabled = true;
+            float padding = Mathf.Max(0f, _settings.EdgePadding);
+            float spacing = Mathf.Max(0.01f, _settings.DotSpacing);
+            float distance = padding;
+            float lastDistance = totalLength - padding;
 
-            AnimateEntry(_tipLine).Forget();
+            while (distance < lastDistance)
+            {
+                if (distance > Mathf.Epsilon && totalLength - distance > Mathf.Epsilon)
+                {
+                    result.Add(GetPositionAlongPath(positions, distance));
+                }
+
+                distance += spacing;
+            }
+
+            return result;
+        }
+
+        private static float CalculateTotalLength(IReadOnlyList<Vector3> positions)
+        {
+            float totalLength = 0f;
+
+            for (int i = 1; i < positions.Count; i++)
+            {
+                totalLength += Vector3.Distance(positions[i - 1], positions[i]);
+            }
+
+            return totalLength;
+        }
+
+        private static Vector3 GetPositionAlongPath(IReadOnlyList<Vector3> positions, float distanceAlongPath)
+        {
+            if (positions.Count == 0)
+            {
+                return Vector3.zero;
+            }
+
+            if (positions.Count == 1 || distanceAlongPath <= 0f)
+            {
+                return positions[0];
+            }
+
+            float traveled = 0f;
+
+            for (int i = 1; i < positions.Count; i++)
+            {
+                Vector3 segmentStart = positions[i - 1];
+                Vector3 segmentEnd = positions[i];
+                float segmentLength = Vector3.Distance(segmentStart, segmentEnd);
+
+                if (segmentLength <= Mathf.Epsilon)
+                {
+                    continue;
+                }
+
+                if (traveled + segmentLength >= distanceAlongPath)
+                {
+                    float segmentProgress = (distanceAlongPath - traveled) / segmentLength;
+                    return Vector3.Lerp(segmentStart, segmentEnd, segmentProgress);
+                }
+
+                traveled += segmentLength;
+            }
+
+            return positions[positions.Count - 1];
         }
 
         private bool IsSameShownPath(IReadOnlyList<Vector3> positions)
         {
-            if (!_isShowing || _tipLine == null || !_tipLine.enabled || positions == null || positions.Count == 0)
+            if (!_isShowing || _rootObject == null || !_rootObject.activeSelf || positions == null || positions.Count == 0)
             {
                 return false;
             }
@@ -227,31 +394,34 @@ namespace Keiki.Features.Game.Idle
             return true;
         }
 
-        private void ApplyGradientAlpha(LineRenderer tipLine, float progress)
+        private async UniTask<SpriteAtlas> LoadAtlas(string address)
         {
-            var sourceGradient = CloneGradient(tipLine.colorGradient);
-            var sourceAlphaKeys = sourceGradient.alphaKeys;
-            var alphaKeys = new GradientAlphaKey[sourceAlphaKeys.Length];
-
-            for (int i = 0; i < sourceAlphaKeys.Length; i++)
+            if (string.IsNullOrWhiteSpace(address))
             {
-                alphaKeys[i] = new GradientAlphaKey(
-                    Mathf.Lerp(_settings.StartEntryAlpha, _settings.TargetAlpha, progress),
-                    sourceAlphaKeys[i].time);
+                return null;
             }
 
-            var gradient = new Gradient();
-            gradient.SetKeys(sourceGradient.colorKeys, alphaKeys);
-            gradient.mode = sourceGradient.mode;
-            tipLine.colorGradient = gradient;
+            return await _addressableService.Load<SpriteAtlas>(address);
         }
 
-        private static Gradient CloneGradient(Gradient source)
+        private void ReleaseSprites()
         {
-            var gradient = new Gradient();
-            gradient.SetKeys(source.colorKeys, source.alphaKeys);
-            gradient.mode = source.mode;
-            return gradient;
+            if (!string.IsNullOrWhiteSpace(_settings.StarAtlasAddress))
+            {
+                _addressableService.Release(_settings.StarAtlasAddress);
+            }
+
+            if (!string.IsNullOrWhiteSpace(_settings.DotAtlasAddress) &&
+                _settings.DotAtlasAddress != _settings.StarAtlasAddress)
+            {
+                _addressableService.Release(_settings.DotAtlasAddress);
+            }
+
+            _starAtlas = null;
+            _dotAtlas = null;
+            _startSprite = null;
+            _endSprite = null;
+            _dotSprite = null;
         }
 
         private static Vector3[] CopyPositions(IReadOnlyList<Vector3> positions)
