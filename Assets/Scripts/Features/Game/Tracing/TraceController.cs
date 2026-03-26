@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Keiki.Data.Configs.Level.Interfaces;
+using Keiki.Features.Game.Idle.Interfaces;
 using Keiki.Features.Game.Interfaces;
 using Keiki.Features.Game.Tracing.Interfaces;
 using UnityEngine;
@@ -11,7 +12,7 @@ using Zenject;
 
 namespace Keiki.Features.Game.Tracing
 {
-    public class TraceController : MonoBehaviour, IInitializable, ILevelCompletionTrigger
+    public class TraceController : MonoBehaviour, IInitializable, ILevelCompletionTrigger, ITraceActivitySource
     {
         [SerializeField] private Camera _camera;
         [SerializeField] private TraceRenderer _renderer;
@@ -25,6 +26,12 @@ namespace Keiki.Features.Game.Tracing
         private bool _inputActive;
 
         public event Action OnLevelCompleted;
+        public event Action OnTraceActivity;
+
+        public IReadOnlyList<Vector2> CurrentPathPoints =>
+            _paths != null && _currentPathIndex >= 0 && _currentPathIndex < _paths.Count
+                ? _paths[_currentPathIndex].Points
+                : null;
         
         
         private void Awake()
@@ -85,6 +92,7 @@ namespace Keiki.Features.Game.Tracing
 
                 if (_validator.TryStart(pos))
                 {
+                    OnTraceActivity?.Invoke();
                     _inputActive = true;
                     _renderer.ResetCurrentLine();
                     _renderer.AddPoints(_paths[_currentPathIndex].Points, _currentPathIndex, 0, pos);
@@ -93,6 +101,7 @@ namespace Keiki.Features.Game.Tracing
 
             if (pressed && _inputActive)
             {
+                OnTraceActivity?.Invoke();
                 var pos = GetWorldPos(screenPos);
 
                 _validator.UpdatePosition(pos);
