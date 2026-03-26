@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using Keiki.Core.Infrastructure.Addressable.Interfaces;
 using Keiki.Data.Configs.Level.Interfaces;
 using Keiki.Data.Configs.Loaders.Interfaces;
-using System.Linq;
 using UnityEngine;
 
 namespace Keiki.Data.Configs.Loaders
@@ -14,6 +14,8 @@ namespace Keiki.Data.Configs.Loaders
         
         private readonly IAddressableService _addressableService;
 
+        public IReadOnlyList<ILevelConfig> LoadedConfigs { get; private set; }
+        
         
         public LevelConfigLoader(IAddressableService addressableService)
         {
@@ -24,14 +26,11 @@ namespace Keiki.Data.Configs.Loaders
         {
             var levelJsons = await _addressableService.LoadAll<TextAsset>(k_Levels_Label);
 
-            List<LevelConfig> levelConfigs = new List<LevelConfig>(levelJsons.Count);
-            foreach (var levelJson in levelJsons)
-            {
-                var levelConfig = JsonUtility.FromJson<LevelConfig>(levelJson.text);
-                levelConfigs.Add(levelConfig);
-            }
-
-            return levelConfigs;
+            LoadedConfigs = levelJsons.Select(l => JsonUtility.FromJson<LevelConfig>(l.text))
+                .OrderBy(l => l.LevelIndex)
+                .ToList();
+            
+            return LoadedConfigs;
         }
     }
 }

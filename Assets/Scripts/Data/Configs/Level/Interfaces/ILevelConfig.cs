@@ -7,6 +7,7 @@ namespace Keiki.Data.Configs.Level.Interfaces
     public interface ILevelConfig
     {
         string ID { get; }
+        int LevelIndex { get; }
         LevelCategory Category { get; }
         Color32 Color { get; }
         string IconAddress { get; }
