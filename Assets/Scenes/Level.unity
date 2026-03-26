@@ -1386,6 +1386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70d55e8c2f7b46c9a391cf4654cc9c58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _traceTipSettings: {fileID: 11400000, guid: af3e650364a74629aa8c1a60d95f0607, type: 2}
   _traceController: {fileID: 1938706189}
   _userIdleTraceLineSettings: {fileID: 11400000, guid: 744f7751653604bb09f7886c364f798a, type: 2}
   _userIdleFingerSettings: {fileID: 11400000, guid: 6c488459b641141f39ef1cd25bab2ccf, type: 2}

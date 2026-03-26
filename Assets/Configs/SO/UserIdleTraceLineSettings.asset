@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: UserIdleTraceLineSettings
   m_EditorClassIdentifier: 
   traceLineAddress: Tip_Trace_Line
-  alpha: 0.35
+  startEntryAlpha: 0
+  startEntryDuration: 1
+  targetAlpha: 0.9
   sortingOrder: 0
